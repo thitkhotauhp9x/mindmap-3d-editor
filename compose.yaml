@@ -1,0 +1,17 @@
+services:
+  mindmap-3d:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: mindmap-3d-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - mindmap_node_modules:/app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    restart: unless-stopped
+
+volumes:
+  mindmap_node_modules:

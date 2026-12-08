@@ -1,0 +1,9 @@
+services:
+  mindmap-3d:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mindmap-3d
+    ports:
+      - "8080:80"
+    restart: unless-stopped
